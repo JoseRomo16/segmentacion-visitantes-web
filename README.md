@@ -1,63 +1,143 @@
-# Desafío de Segmentación de Clientes — Artefact
+<div align="center">
 
-Segmentación de 9.996 visitantes de una tienda online (datos de Google Analytics) en cuatro grupos de comportamiento, con perfil, reglas de audiencia y recomendaciones de marketing para cada uno.
+# Segmentación de visitantes de un e-commerce
 
-## Qué hace
+**Cuatro perfiles de comportamiento, reglas de audiencia listas para Google Analytics y un plan de acción priorizado, a partir de 9.996 visitantes.**
 
-1. Carga y valida `data_customers.csv` (un visitante por fila).
-2. Limpia, explora y construye cinco variables de comportamiento: frecuencia, profundidad, interacciones por página, rebote y fin de semana.
-3. Entrena K-Means (k = 4), comprueba su estabilidad y lo compara con k = 3 y k = 5 y con otros algoritmos.
-4. Describe cada segmento y define reglas simples para crear las audiencias en Google Analytics.
-5. Guarda el modelo y permite asignar un visitante nuevo a un segmento.
+![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-K--Means-F7931E?logo=scikitlearn&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-3.0-150458?logo=pandas&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-notebook-F37626?logo=jupyter&logoColor=white)
 
-## Estructura
+[Informe completo (PDF)](informe/informe_segmentacion_clientes.pdf) ·
+[Cuaderno de análisis](segmentacion_clientes.ipynb) ·
+[Código](segmentacion_clientes.py)
+
+</div>
+
+---
+
+## Resumen
+
+Desafío técnico de Data Scientist para Artefact: a partir de los datos de navegación de una tienda online (Google Analytics), agrupar a los visitantes en segmentos **distintos, estables y accionables**, y traducirlos en recomendaciones de marketing.
+
+El resultado es un modelo **K-Means con k = 4** sobre cinco variables de comportamiento. Cada segmento tiene un perfil, una regla simple para crear su audiencia y una prioridad de acción. El modelo se guarda en un JSON (sin `pickle`) y permite asignar visitantes nuevos.
+
+| | |
+|---|---|
+| **Datos** | 9.996 visitantes, 36.050 sesiones |
+| **Método** | K-Means (k = 4) sobre frecuencia, profundidad, interacciones por página, rebote y fin de semana |
+| **Estabilidad** | ARI ≥ 0,99 entre 10 semillas; ≈ 97 % de los visitantes conserva su segmento sin el tráfico Referral sospechoso |
+| **Entregables** | Informe (PDF y Word), cuaderno, script, modelo y asignaciones por visitante |
+
+## Los cuatro segmentos
+
+![Perfil de los segmentos](figuras/02_perfil_segmentos.png)
+
+| Segmento | Visitantes | Cómo se comporta | Regla de audiencia |
+|---|---:|---|---|
+| **Exploradores intensivos** | 4.666 (46,7 %) | Vienen pocas veces y recorren muchas páginas (mediana de 20) | El resto: una sola sesión, o 2 o más con rebote < 25 % y > 12 páginas por sesión |
+| **Recurrentes ágiles** | 2.584 (25,9 %) | Vuelven (mediana de 5 sesiones) y navegan con poca profundidad | 2 o más sesiones, rebote < 25 % y ≤ 12 páginas por sesión |
+| **Recurrentes con rebote** | 1.565 (15,7 %) | Vuelven, pero el 41 % de sus sesiones termina en una sola página; usan móvil o tableta casi 4 veces más | 2 o más sesiones y rebote ≥ 25 % |
+| **Visitantes de fin de semana** | 1.181 (11,8 %) | Casi toda su actividad cae en sábado o domingo | ≥ 50 % de sus sesiones en sábado o domingo |
+
+Los porcentajes suman 100,1 % por redondeo. Las reglas se aplican en ese orden de prioridad: fin de semana, rebote, ágiles y, por descarte, Exploradores.
+
+## Recomendación
+
+![Matriz de priorización](figuras/03_matriz_priorizacion.png)
+
+1. **Recurrentes con rebote: primera acción.** Alto impacto con poco esfuerzo. Son visitantes que ya conocen el sitio, así que reducir su rebote 10 puntos equivale a unas **819 sesiones más con 2 o más páginas** (≈ 2,3 % de las sesiones del sitio).
+2. **Exploradores intensivos: segundo frente, por tamaño.** Son casi la mitad de los visitantes. Hacer que el 10 % de los de una sola sesión vuelva suma unas 258 sesiones.
+3. **Recurrentes ágiles** y **Visitantes de fin de semana**: acciones de menor impacto, a planificar o aprovechar si sobra capacidad.
+
+Los escenarios son ilustrativos, no predicciones. Para medir el impacto real, el informe calcula el tamaño de muestra de una prueba A/B: **1.484 visitantes por variante**.
+
+## Metodología
+
+El análisis sigue un flujo de siete etapas, cada una con su función en `segmentacion_clientes.py`:
 
 ```
-.
-├── README.md
-├── requirements.txt
-├── segmentacion_clientes.py        # código completo (funciones + main)
-├── segmentacion_clientes.ipynb     # cuaderno ejecutado, con explicación paso a paso
-├── data/
-│   └── data_customers.csv          # ← colocar aquí el archivo de datos
-├── figuras/                        # gráficos del informe (01-03 cuerpo, A1-A7 anexo)
-└── resultados/
-    ├── segmentos_por_visitante.csv # fullVisitorId + segmento
-    ├── perfil_segmentos.csv        # perfil de cada segmento
-    ├── metricas_k.csv              # métricas por número de segmentos
-    ├── modelo_segmentacion.json    # escalador, centroides y límites
-    └── resultados.json             # todas las cifras citadas en el informe
+cargar → limpiar → transformar → entrenar → perfilar → graficar → exportar
 ```
 
-## Instalación y ejecución
+1. **Calidad de datos.** Se detecta que el archivo ya viene agregado: una fila por visitante y `sessionId` actúa como su número de sesiones.
+2. **Variables.** Cinco variables de comportamiento: log de sesiones, log de páginas, interacciones por página, rebote y fin de semana. Los extremos se recortan al percentil 99,5 y se estandarizan.
+3. **Elección de k.** Se comparan k = 2 a 8 con inercia, silueta, Calinski-Harabasz y Davies-Bouldin, y se analiza qué cambia entre k = 3, 4 y 5.
+4. **Validación.** Estabilidad entre semillas y por remuestreo, sensibilidad a añadir hora o canal, comparación con GMM, Ward y DBSCAN, y robustez al quitar el tráfico Referral sospechoso.
+5. **Perfilado.** Pruebas estadísticas entre segmentos, canal, dispositivo y jornada.
+6. **Reglas.** Cada segmento se traduce a una regla simple, con su captura y su precisión.
+7. **Producción.** El modelo se guarda y se comprueba que reproduce exactamente la segmentación.
 
-Probado con Python 3.13.
+![Selección de k](figuras/A3_seleccion_k.png)
+
+### Decisiones y límites
+
+Una parte importante del análisis es decir con claridad lo que **no** se puede afirmar:
+
+- **k = 4 se elige por utilidad de negocio, no por una ventaja estadística.** La silueta de k = 3, 4 y 5 es parecida. Con k = 3 se mezclarían los Recurrentes ágiles y los de rebote, que piden acciones opuestas.
+- **La frontera entre Recurrentes ágiles y con rebote es difusa.** Equivale a un umbral de rebote de ≈ 25 %. Sus tácticas deben validarse con experimentos.
+- **Añadir la hora baja la silueta** (de 0,33 a 0,21), y añadir canal y dispositivo genera segmentos "por canal" y no "por comportamiento". Por eso se agrupa solo por comportamiento.
+- **Parte del perfil es estructural.** Un visitante de una sola sesión no puede tener rebote, y su proporción de fin de semana solo puede ser 0 % o 100 %.
+- **Sin datos de compra.** Los segmentos describen navegación, no valor.
+
+## Cómo ejecutarlo
+
+Requiere Python 3.12 o superior.
 
 ```bash
+git clone https://github.com/JoseRomo16/segmentacion-visitantes-web.git
+cd segmentacion-visitantes-web
+
 python -m venv .venv
-source .venv/bin/activate          # en Windows: .venv\Scripts\activate
+.venv\Scripts\activate             # en macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 
-# 1) Colocar data_customers.csv dentro de data/
-# 2) Ejecutar todo el análisis (≈1 minuto)
-python segmentacion_clientes.py
-
-# o abrir el cuaderno
+python segmentacion_clientes.py    # análisis completo, ≈ 1 minuto
 jupyter notebook segmentacion_clientes.ipynb
 ```
 
 Las semillas están fijas (`SEED = 42`, `N_INIT = 50`), así que los resultados se repiten.
 
-## Asignar un visitante nuevo
+> **Aviso:** ejecutar el script o el cuaderno completo **sobrescribe** los archivos de `figuras/` y `resultados/`.
 
-Con el modelo guardado en `resultados/modelo_segmentacion.json`, la función `asignar_segmento` recibe `sessionId`, `totals.hits`, `totals.pageviews`, `bounce_prop` y `weekend_prop`. El final de `segmentacion_clientes.py` y la sección 5 del cuaderno traen un ejemplo de uso.
+### Asignar un visitante nuevo
 
-## Resultados principales
+```python
+from segmentacion_clientes import asignar_segmento, cargar_modelo
 
-- **Exploradores intensivos:** 4.666 visitantes (46,7 %). Pocas visitas, muchas páginas.
-- **Recurrentes ágiles:** 2.584 (25,9 %). Vuelven y navegan con poca profundidad.
-- **Recurrentes con rebote:** 1.565 (15,7 %). Vuelven, pero muchas visitas terminan en una sola página. Es la primera acción recomendada.
-- **Visitantes de fin de semana:** 1.181 (11,8 %). Casi toda su actividad cae en sábado o domingo.
-- Los segmentos son estables: entre semillas, ARI ≥ 0,99; sin el tráfico Referral sospechoso, cerca del 97 % de los visitantes conserva su segmento.
+modelo = cargar_modelo()   # lee resultados/modelo_segmentacion.json
+asignar_segmento({"sessionId": 6, "totals.hits": 20, "totals.pageviews": 18,
+                  "bounce_prop": 0.4, "weekend_prop": 0.0}, modelo)
+# 'Recurrentes con rebote'
+```
 
-Los porcentajes suman 100,1 % por redondeo.
+`sessionId` es el número de sesiones del visitante, y `bounce_prop` y `weekend_prop` van entre 0 y 1. También acepta un `DataFrame` con esas columnas.
+
+## Estructura del repositorio
+
+```
+.
+├── segmentacion_clientes.py        # flujo completo: funciones y main()
+├── segmentacion_clientes.ipynb     # cuaderno con la explicación paso a paso
+├── requirements.txt
+├── data/
+│   ├── data_customers.csv          # datos de entrada
+│   └── README.md                   # diccionario de variables
+├── figuras/                        # gráficos (01-03 del cuerpo, A1-A7 del anexo)
+├── resultados/
+│   ├── segmentos_por_visitante.csv # fullVisitorId + segmento
+│   ├── perfil_segmentos.csv        # perfil de cada segmento
+│   ├── metricas_k.csv              # métricas por número de segmentos
+│   ├── modelo_segmentacion.json    # escalador, centroides y límites
+│   └── resultados.json             # todas las cifras citadas en el informe
+└── informe/
+    ├── informe_segmentacion_clientes.pdf
+    └── informe_segmentacion_clientes.docx
+```
+
+## Próximos pasos
+
+- Confirmar con el negocio cómo se agregaron las variables, la zona horaria de `hour` y el origen del tráfico Referral.
+- Incorporar datos de compra para priorizar por valor (RFM / CLV) y medir cada acción con pruebas A/B.
+- Recalcular la segmentación cada mes para detectar cambios.
