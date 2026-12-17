@@ -8,3 +8,6 @@ __pycache__/
 Thumbs.db
 .env
 .vscode/
+
+# Datos de la prueba (propiedad de Artefact): no se publican
+data/*.csv
