@@ -30,6 +30,55 @@ El resultado es un modelo **K-Means con k = 4** sobre cinco variables de comport
 | **Estabilidad** | ARI ≥ 0,99 entre 10 semillas; ≈ 97 % de los visitantes conserva su segmento sin el tráfico Referral sospechoso |
 | **Entregables** | Informe (PDF y Word), cuaderno, script, modelo y asignaciones por visitante |
 
+## Cómo funciona
+
+El código es un flujo de siete etapas. Cada una es una función de `segmentacion_clientes.py`, recibe el estado `E` y lo devuelve enriquecido. El script y el cuaderno llaman a las mismas funciones, así que producen exactamente los mismos resultados.
+
+```mermaid
+flowchart TB
+    CSV[("data/data_customers.csv<br/>9.996 visitantes")]
+
+    subgraph PIPE["segmentacion_clientes.py: flujo de 7 etapas"]
+        E1["1. cargar<br/>audita granularidad y calidad"]
+        E2["2. limpiar<br/>variables derivadas y exploración"]
+        E3["3. transformar<br/>5 variables, recorte p99,5, estandarizado"]
+        E4["4. entrenar<br/>K-Means k=4, estabilidad y robustez"]
+        E5["5. perfilar<br/>perfiles, pruebas, reglas, escenario"]
+        E6["6. graficar<br/>10 figuras"]
+        E7["7. exportar<br/>tablas, JSON y modelo"]
+        E1 --> E2 --> E3 --> E4 --> E5 --> E6 --> E7
+    end
+
+    NB["segmentacion_clientes.ipynb<br/>las mismas funciones, paso a paso"]
+    FIG["figuras/"]
+    RES["resultados/<br/>segmentos_por_visitante.csv<br/>perfil_segmentos.csv<br/>metricas_k.csv<br/>resultados.json"]
+    MOD[("resultados/modelo_segmentacion.json<br/>escalador, centroides y límites")]
+    NEW["Visitante nuevo"]
+    ASIG["asignar_segmento()"]
+    SEG["Segmento del centroide más cercano"]
+
+    CSV --> E1
+    NB -.-> PIPE
+    E6 --> FIG
+    E7 --> RES
+    E7 --> MOD
+    NEW --> ASIG
+    MOD --> ASIG
+    ASIG --> SEG
+```
+
+| Etapa | Qué hace | Qué produce |
+|---|---|---|
+| **1. cargar** | Lee el CSV y comprueba que hay una fila por visitante | Auditoría de granularidad y calidad |
+| **2. limpiar** | Crea las variables derivadas y resume la exploración | Correlaciones y tramos de sesiones |
+| **3. transformar** | Construye las cinco variables, recorta extremos y estandariza | Matriz lista para agrupar |
+| **4. entrenar** | Elige k, entrena K-Means y lo somete a validaciones | Segmento de cada visitante |
+| **5. perfilar** | Describe los segmentos y los contrasta estadísticamente | Perfiles, reglas de audiencia y escenario |
+| **6. graficar** | Dibuja y guarda los gráficos | `figuras/` |
+| **7. exportar** | Guarda tablas, cifras y el modelo, y comprueba que el modelo reproduce la segmentación | `resultados/` |
+
+Para un visitante nuevo no hace falta repetir el análisis: `asignar_segmento()` aplica el escalador guardado y lo asigna al centroide más cercano.
+
 ## Los cuatro segmentos
 
 ![Perfil de los segmentos](figuras/02_perfil_segmentos.png)
@@ -122,7 +171,7 @@ asignar_segmento({"sessionId": 6, "totals.hits": 20, "totals.pageviews": 18,
 ```
 .
 ├── segmentacion_clientes.py        # flujo completo: funciones y main()
-├── segmentacion_clientes.ipynb     # cuaderno con la explicación paso a paso
+├── segmentacion_clientes.ipynb     # cuaderno ejecutado, con la explicación paso a paso
 ├── requirements.txt
 ├── data/
 │   └── README.md                   # diccionario de variables (data_customers.csv va aquí, no se versiona)
