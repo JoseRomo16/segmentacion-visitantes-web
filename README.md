@@ -143,7 +143,7 @@ python -m venv .venv
 pip install -r requirements.txt
 
 # Coloca data_customers.csv en la carpeta data/ antes de ejecutar
-python segmentacion_clientes.py    # análisis completo, ≈ 1 minuto
+python segmentacion_clientes.py    # análisis completo, tarda unos 5 minutos
 jupyter notebook segmentacion_clientes.ipynb
 ```
 
