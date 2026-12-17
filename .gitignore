@@ -11,3 +11,6 @@ Thumbs.db
 
 # Datos de la prueba (propiedad de Artefact): no se publican
 data/*.csv
+
+# Asignación por visitante: contiene fullVisitorId, se regenera al ejecutar el análisis
+resultados/segmentos_por_visitante.csv
