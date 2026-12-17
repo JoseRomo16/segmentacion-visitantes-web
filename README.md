@@ -28,7 +28,7 @@ El resultado es un modelo **K-Means con k = 4** sobre cinco variables de comport
 | **Datos** | 9.996 visitantes, 36.050 sesiones |
 | **Método** | K-Means (k = 4) sobre frecuencia, profundidad, interacciones por página, rebote y fin de semana |
 | **Estabilidad** | ARI ≥ 0,99 entre 10 semillas; ≈ 97 % de los visitantes conserva su segmento sin el tráfico Referral sospechoso |
-| **Entregables** | Informe (PDF y Word), cuaderno, script, modelo y asignaciones por visitante |
+| **Entregables** | Informe (PDF y Word), cuaderno, script y modelo; el script también genera la asignación de segmento por visitante |
 
 ## Cómo funciona
 
@@ -149,7 +149,7 @@ jupyter notebook segmentacion_clientes.ipynb
 
 Las semillas están fijas (`SEED = 42`, `N_INIT = 50`), así que los resultados se repiten.
 
-> **Datos:** `data_customers.csv` pertenece a Artefact y se entregó solo para la prueba, por lo que **no se incluye en el repositorio**. Colócalo en `data/` antes de ejecutar el script o el cuaderno. Los resultados del análisis, como `resultados/segmentos_por_visitante.csv`, sí están incluidos.
+> **Datos:** `data_customers.csv` pertenece a Artefact y se entregó solo para la prueba, por lo que **no se incluye en el repositorio**. Colócalo en `data/` antes de ejecutar el script o el cuaderno. Los resultados del análisis (perfiles, métricas y modelo) sí están incluidos. La asignación de segmento por visitante, `resultados/segmentos_por_visitante.csv`, **no se versiona** porque contiene los identificadores de los visitantes: se genera al ejecutar el análisis.
 
 > **Aviso:** ejecutar el script o el cuaderno completo **sobrescribe** los archivos de `figuras/` y `resultados/`.
 
@@ -177,7 +177,7 @@ asignar_segmento({"sessionId": 6, "totals.hits": 20, "totals.pageviews": 18,
 │   └── README.md                   # diccionario de variables (data_customers.csv va aquí, no se versiona)
 ├── figuras/                        # gráficos (01-03 del cuerpo, A1-A7 del anexo)
 ├── resultados/
-│   ├── segmentos_por_visitante.csv # fullVisitorId + segmento
+│   ├── segmentos_por_visitante.csv # fullVisitorId + segmento (se genera al ejecutar; no se versiona)
 │   ├── perfil_segmentos.csv        # perfil de cada segmento
 │   ├── metricas_k.csv              # métricas por número de segmentos
 │   ├── modelo_segmentacion.json    # escalador, centroides y límites
