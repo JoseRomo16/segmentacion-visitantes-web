@@ -93,11 +93,14 @@ python -m venv .venv
 .venv\Scripts\activate             # en macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 
+# Coloca data_customers.csv en la carpeta data/ antes de ejecutar
 python segmentacion_clientes.py    # análisis completo, ≈ 1 minuto
 jupyter notebook segmentacion_clientes.ipynb
 ```
 
 Las semillas están fijas (`SEED = 42`, `N_INIT = 50`), así que los resultados se repiten.
+
+> **Datos:** `data_customers.csv` pertenece a Artefact y se entregó solo para la prueba, por lo que **no se incluye en el repositorio**. Colócalo en `data/` antes de ejecutar el script o el cuaderno. Los resultados del análisis, como `resultados/segmentos_por_visitante.csv`, sí están incluidos.
 
 > **Aviso:** ejecutar el script o el cuaderno completo **sobrescribe** los archivos de `figuras/` y `resultados/`.
 
@@ -122,8 +125,7 @@ asignar_segmento({"sessionId": 6, "totals.hits": 20, "totals.pageviews": 18,
 ├── segmentacion_clientes.ipynb     # cuaderno con la explicación paso a paso
 ├── requirements.txt
 ├── data/
-│   ├── data_customers.csv          # datos de entrada
-│   └── README.md                   # diccionario de variables
+│   └── README.md                   # diccionario de variables (data_customers.csv va aquí, no se versiona)
 ├── figuras/                        # gráficos (01-03 del cuerpo, A1-A7 del anexo)
 ├── resultados/
 │   ├── segmentos_por_visitante.csv # fullVisitorId + segmento

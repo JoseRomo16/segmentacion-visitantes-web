@@ -1,5 +1,7 @@
 # Datos
 
+> **Coloca `data_customers.csv` en esta carpeta antes de ejecutar el script o el cuaderno.** El archivo pertenece a Artefact, se entregó solo para la prueba y por eso no se versiona (`data/*.csv` está en `.gitignore`).
+
 `data_customers.csv` contiene **una fila por visitante** (9.996 identificadores únicos) de una tienda online, con datos de navegación de Google Analytics.
 
 El conjunto **ya viene agregado por visitante**: `sessionId` se comporta como el número de sesiones del visitante (de 1 a 278) y cerca del 20 % de los valores de `hour`, `totals.hits` y `totals.pageviews` tienen decimales, porque son promedios por sesión.
