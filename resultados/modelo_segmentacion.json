@@ -1,0 +1,76 @@
+{
+  "descripcion": "Modelo K-Means de segmentación de visitantes (k = 4).",
+  "semilla": 42,
+  "n_init": 50,
+  "features": [
+    "log_sesiones",
+    "log_paginas",
+    "hits_por_pagina",
+    "rebote_pct",
+    "finde_pct"
+  ],
+  "columnas_entrada": [
+    "sessionId",
+    "totals.hits",
+    "totals.pageviews",
+    "bounce_prop",
+    "weekend_prop"
+  ],
+  "limites_recorte": {
+    "sessionId": 28.0,
+    "totals.hits": 122.0,
+    "totals.pageviews": 86.01249999999982
+  },
+  "escalador": {
+    "media": [
+      1.296896668285378,
+      2.6443151512835397,
+      1.2171892564585536,
+      8.271812203808706,
+      14.70109220779583
+    ],
+    "desviacion": [
+      0.5778711915641088,
+      0.7519885387105905,
+      0.19644972710766986,
+      16.228970754796663,
+      29.620417009974773
+    ]
+  },
+  "centroides_estandarizados": [
+    [
+      1.0514049700682762,
+      -0.7283191100930376,
+      -0.2686324725225536,
+      -0.1695211207044334,
+      -0.17809701799704705
+    ],
+    [
+      -0.6353130407908095,
+      0.6025678180304697,
+      0.22185573005045234,
+      -0.48945461014218283,
+      -0.46936361007100935
+    ],
+    [
+      -0.5581124455857611,
+      0.5428134287030458,
+      0.13550744769168996,
+      -0.37324519574913956,
+      2.369654079920401
+    ],
+    [
+      0.5779622000827094,
+      -1.0029464908630645,
+      -0.3198898353362628,
+      2.0220523981039746,
+      -0.09489855426114019
+    ]
+  ],
+  "segmento_por_centroide": {
+    "2": "Visitantes de fin de semana",
+    "3": "Recurrentes con rebote",
+    "1": "Exploradores intensivos",
+    "0": "Recurrentes ágiles"
+  }
+}

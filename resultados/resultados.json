@@ -1,0 +1,929 @@
+{
+  "granularidad": {
+    "filas": 9996,
+    "visitantes_unicos": 9996,
+    "filas_por_visitante": 1.0,
+    "sesiones_min": 1,
+    "sesiones_max": 278,
+    "pct_no_entero": {
+      "hour": 20.2,
+      "totals.hits": 19.9,
+      "totals.pageviews": 20.5
+    }
+  },
+  "consistencia": {
+    "nulos_filas": 0,
+    "duplicados_filas": 0,
+    "duplicados_id": 0,
+    "pseudo_nulos_filas": 1,
+    "none_en_direct": 1848,
+    "none_total": 1848,
+    "organic_con_cpc": 72,
+    "direct_con_referral": 2,
+    "ismobile_fraccionario": 4,
+    "pageviews_mayor_hits": 0,
+    "hits_en_tope_500": 2,
+    "una_sesion_con_rebote": 0,
+    "una_sesion_total": 3130,
+    "referral_mac": 3050,
+    "largo_id": {
+      "15": 6,
+      "16": 31,
+      "17": 274,
+      "18": 1679,
+      "19": 8006
+    },
+    "v_cramer_canal_medio": 0.983,
+    "v_cramer_ismobile_categoria": 0.999
+  },
+  "resumen_numerico": [
+    {
+      "variable": "sessionId",
+      "media": 3.606,
+      "mediana": 2.0,
+      "p99": 21.0,
+      "max": 278.0,
+      "asimetria": 19.664,
+      "curtosis": 656.769,
+      "pct_atipicos_tukey": 6.893
+    },
+    {
+      "variable": "totals.hits",
+      "media": 22.178,
+      "mediana": 17.0,
+      "p99": 101.0,
+      "max": 500.0,
+      "asimetria": 5.127,
+      "curtosis": 68.347,
+      "pct_atipicos_tukey": 5.942
+    },
+    {
+      "variable": "totals.pageviews",
+      "media": 17.53,
+      "mediana": 14.0,
+      "p99": 71.05,
+      "max": 466.0,
+      "asimetria": 6.651,
+      "curtosis": 127.052,
+      "pct_atipicos_tukey": 5.012
+    },
+    {
+      "variable": "bounce_prop",
+      "media": 0.083,
+      "mediana": 0.0,
+      "p99": 0.667,
+      "max": 0.925,
+      "asimetria": 1.973,
+      "curtosis": 3.095,
+      "pct_atipicos_tukey": 17.927
+    },
+    {
+      "variable": "weekend_prop",
+      "media": 0.147,
+      "mediana": 0.0,
+      "p99": 1.0,
+      "max": 1.0,
+      "asimetria": 2.031,
+      "curtosis": 2.85,
+      "pct_atipicos_tukey": 19.058
+    },
+    {
+      "variable": "hour",
+      "media": 14.449,
+      "mediana": 16.5,
+      "p99": 23.0,
+      "max": 23.0,
+      "asimetria": -0.902,
+      "curtosis": -0.318,
+      "pct_atipicos_tukey": 0.0
+    }
+  ],
+  "eda": {
+    "pct_desktop": 90.3,
+    "pct_chrome": 89.4,
+    "pct_mac": 55.5,
+    "pct_referral": 42.9,
+    "pct_organic": 32.3,
+    "pct_direct": 18.5,
+    "pct_paid": 4.0,
+    "pct_una_sesion": 31.3,
+    "mediana_sesiones": 2.0,
+    "pct_nunca_finde": 72.9,
+    "pct_hora_15_21": 57.9,
+    "pct_sin_rebote": 74.3,
+    "referral_pct_android_ios": 0.4,
+    "pct_movil_tablet": 9.7,
+    "rebote_prom_pct": 8.3,
+    "finde_prom_pct": 14.7,
+    "paginas_mediana": 14.0,
+    "total_pct_android_ios": 9.5,
+    "referral_pct_mac": 71.2
+  },
+  "spearman": {
+    "sesiones_pageviews": -0.67,
+    "sesiones_rebote": 0.5,
+    "hits_pageviews": 0.99
+  },
+  "tramos_sesiones": [
+    {
+      "tramo": "1",
+      "visitantes": 3130,
+      "paginas_mediana": 23.0,
+      "rebote_prom": 0.0,
+      "pct_visitantes": 31.31
+    },
+    {
+      "tramo": "2",
+      "visitantes": 2259,
+      "paginas_mediana": 15.5,
+      "rebote_prom": 8.67,
+      "pct_visitantes": 22.6
+    },
+    {
+      "tramo": "3 a 5",
+      "visitantes": 3009,
+      "paginas_mediana": 9.0,
+      "rebote_prom": 11.77,
+      "pct_visitantes": 30.1
+    },
+    {
+      "tramo": "6 a 10",
+      "visitantes": 1151,
+      "paginas_mediana": 6.0,
+      "rebote_prom": 16.09,
+      "pct_visitantes": 11.51
+    },
+    {
+      "tramo": "11 o más",
+      "visitantes": 447,
+      "paginas_mediana": 5.0,
+      "rebote_prom": 20.49,
+      "pct_visitantes": 4.47
+    }
+  ],
+  "vif": {
+    "log_sesiones": 1.68,
+    "log_paginas": 2.1,
+    "hits_por_pagina": 1.14,
+    "rebote_pct": 1.33,
+    "finde_pct": 1.01
+  },
+  "limites_winsor": {
+    "sessionId": 28.0,
+    "totals.hits": 122.0,
+    "totals.pageviews": 86.01249999999982
+  },
+  "extremos_recortados": {
+    "sessionId": 43,
+    "totals.hits": 48,
+    "totals.pageviews": 50,
+    "filas_con_alguno": 102
+  },
+  "metricas_k": [
+    {
+      "k": 2,
+      "inercia": 35263.7155,
+      "silueta": 0.3228,
+      "calinski_harabasz": 4170.7091,
+      "davies_bouldin": 1.3673,
+      "tamano_min_pct": 35.114,
+      "caida_inercia_pct": null
+    },
+    {
+      "k": 3,
+      "inercia": 27694.2761,
+      "silueta": 0.356,
+      "calinski_harabasz": 4020.7088,
+      "davies_bouldin": 1.1239,
+      "tamano_min_pct": 12.515,
+      "caida_inercia_pct": 21.4652
+    },
+    {
+      "k": 4,
+      "inercia": 23256.7813,
+      "silueta": 0.3324,
+      "calinski_harabasz": 3827.1134,
+      "davies_bouldin": 1.2346,
+      "tamano_min_pct": 11.8147,
+      "caida_inercia_pct": 16.0231
+    },
+    {
+      "k": 5,
+      "inercia": 19830.4114,
+      "silueta": 0.3442,
+      "calinski_harabasz": 3797.5127,
+      "davies_bouldin": 1.1688,
+      "tamano_min_pct": 8.8435,
+      "caida_inercia_pct": 14.7328
+    },
+    {
+      "k": 6,
+      "inercia": 17925.2164,
+      "silueta": 0.2592,
+      "calinski_harabasz": 3572.9369,
+      "davies_bouldin": 1.1881,
+      "tamano_min_pct": 8.2133,
+      "caida_inercia_pct": 9.6074
+    },
+    {
+      "k": 7,
+      "inercia": 16294.3146,
+      "silueta": 0.2674,
+      "calinski_harabasz": 3441.7573,
+      "davies_bouldin": 1.1608,
+      "tamano_min_pct": 5.9424,
+      "caida_inercia_pct": 9.0984
+    },
+    {
+      "k": 8,
+      "inercia": 14762.8997,
+      "silueta": 0.2794,
+      "calinski_harabasz": 3403.7873,
+      "davies_bouldin": 1.1563,
+      "tamano_min_pct": 1.7407,
+      "caida_inercia_pct": 9.3985
+    }
+  ],
+  "estabilidad": [
+    {
+      "k": 2,
+      "ARI_promedio": 0.991,
+      "ARI_minimo": 0.975
+    },
+    {
+      "k": 3,
+      "ARI_promedio": 0.992,
+      "ARI_minimo": 0.977
+    },
+    {
+      "k": 4,
+      "ARI_promedio": 0.984,
+      "ARI_minimo": 0.931
+    },
+    {
+      "k": 5,
+      "ARI_promedio": 0.987,
+      "ARI_minimo": 0.969
+    },
+    {
+      "k": 6,
+      "ARI_promedio": 0.983,
+      "ARI_minimo": 0.945
+    }
+  ],
+  "estabilidad_semillas": {
+    "semillas": 10,
+    "n_init": 50,
+    "ARI_pares_min": 0.9907623055208843,
+    "ARI_pares_promedio": 0.9965668671196499,
+    "inercia_min": 23256.738155871564,
+    "inercia_max": 23256.980828395717,
+    "variacion_inercia_pct": 0.0010434503864065192
+  },
+  "k3_recurrentes_unidos": {
+    "agiles_en_grupo": 1823,
+    "rebote_en_mismo_grupo": 1506,
+    "fin_de_semana_en_grupo": 1,
+    "agiles_en_grupo_exploradores": 716,
+    "agiles_en_grupo_fin_de_semana": 45,
+    "tamano_grupo": 3330,
+    "rebote_prom_grupo": 22.74,
+    "tamano_grupo_exploradores": 5415,
+    "tamanos_k3": [
+      5415,
+      3330,
+      1251
+    ]
+  },
+  "k5_grupo_nuevo": {
+    "tamano": 884,
+    "sesiones_med": 4.0,
+    "paginas_med": 11.5,
+    "origen": {
+      "Exploradores intensivos": 385,
+      "Recurrentes ágiles": 348,
+      "Recurrentes con rebote": 124,
+      "Visitantes de fin de semana": 27
+    },
+    "exploradores_conservados": 4281
+  },
+  "validacion_rebote": {
+    "heterogeneidad_k3": {
+      "tamano": 3330,
+      "rebote_medio": 22.7401196040046,
+      "pct_cerca_de_la_media": 18.13813813813814,
+      "pct_rebote_bajo": 33.12312312312312,
+      "pct_rebote_alto": 35.43543543543544
+    },
+    "agiles_absorbidos_k3": {
+      "n": 716,
+      "pct_de_agiles": 27.708978328173373,
+      "sesiones_med": 4.0,
+      "pct_3mas_sesiones": 92.17877094972067,
+      "sesiones_med_exploradores": 1.0
+    },
+    "externa": {
+      "Canal": {
+        "p_valor": 6.448021812650181e-20,
+        "V_cramer": 0.15493036328914833
+      },
+      "Dispositivo": {
+        "p_valor": 6.925782937008242e-49,
+        "V_cramer": 0.23120235304964012
+      },
+      "Sistema operativo": {
+        "p_valor": 3.3916965670193465e-48,
+        "V_cramer": 0.2366344865986601
+      },
+      "Navegador": {
+        "p_valor": 3.43935565446744e-18,
+        "V_cramer": 0.14265170922686804
+      },
+      "pct_movil": {
+        "agiles": 5.108359133126935,
+        "rebote": 19.808306709265175
+      },
+      "canal_pct": {
+        "Direct": {
+          "agiles": 14.125386996904025,
+          "rebote": 21.21405750798722
+        },
+        "Display": {
+          "agiles": 1.8962848297213624,
+          "rebote": 1.5335463258785942
+        },
+        "Organic Search": {
+          "agiles": 26.122291021671828,
+          "rebote": 32.01277955271566
+        },
+        "Otros": {
+          "agiles": 0.696594427244582,
+          "rebote": 0.8945686900958467
+        },
+        "Paid Search": {
+          "agiles": 2.941176470588235,
+          "rebote": 5.111821086261981
+        },
+        "Referral": {
+          "agiles": 54.21826625386997,
+          "rebote": 39.233226837060705
+        }
+      },
+      "arbol_exactitud": 0.9828874427572909,
+      "umbral_rebote": 24.84567928314209
+    },
+    "silueta_solo_multisesion": {
+      "3": 0.2809382072761892,
+      "4": 0.2775337795971864,
+      "5": 0.27924934361160125
+    },
+    "silueta_por_segmento": {
+      "Exploradores intensivos": 0.444,
+      "Recurrentes ágiles": 0.211,
+      "Recurrentes con rebote": 0.171,
+      "Visitantes de fin de semana": 0.371
+    }
+  },
+  "sensibilidad": [
+    {
+      "k": 3,
+      "silueta_comportamiento": 0.356,
+      "silueta_con_hora": 0.243,
+      "silueta_con_categoricas": 0.248,
+      "v_cramer_canal_con_categoricas": 1.0,
+      "v_cramer_canal_solo_comportamiento": 0.097
+    },
+    {
+      "k": 4,
+      "silueta_comportamiento": 0.332,
+      "silueta_con_hora": 0.206,
+      "silueta_con_categoricas": 0.296,
+      "v_cramer_canal_con_categoricas": 1.0,
+      "v_cramer_canal_solo_comportamiento": 0.103
+    },
+    {
+      "k": 5,
+      "silueta_comportamiento": 0.344,
+      "silueta_con_hora": 0.205,
+      "silueta_con_categoricas": 0.321,
+      "v_cramer_canal_con_categoricas": 1.0,
+      "v_cramer_canal_solo_comportamiento": 0.092
+    }
+  ],
+  "bic_gmm": {
+    "2": 30345.1,
+    "3": -48154.6,
+    "4": -68387.9,
+    "5": -69363.4,
+    "6": -71404.1,
+    "7": -82056.6,
+    "8": -90474.8
+  },
+  "dbscan": [
+    {
+      "eps": 0.3,
+      "grupos": 39,
+      "ruido_pct": 29.6,
+      "grupo_mayor_pct": 25.4
+    },
+    {
+      "eps": 0.5,
+      "grupos": 22,
+      "ruido_pct": 13.6,
+      "grupo_mayor_pct": 43.2
+    },
+    {
+      "eps": 0.8,
+      "grupos": 8,
+      "ruido_pct": 3.2,
+      "grupo_mayor_pct": 85.6
+    }
+  ],
+  "comparacion_metodos": [
+    {
+      "metodo": "K-Means",
+      "silueta": 0.3324,
+      "davies_bouldin": 1.2346,
+      "tamano_min_pct": 11.8147,
+      "ARI_vs_KMeans": 1.0
+    },
+    {
+      "metodo": "Mezcla gaussiana (GMM)",
+      "silueta": 0.2949,
+      "davies_bouldin": 2.2154,
+      "tamano_min_pct": 9.944,
+      "ARI_vs_KMeans": 0.5381
+    },
+    {
+      "metodo": "Jerárquico Ward (muestra 5.000)",
+      "silueta": 0.2986,
+      "davies_bouldin": 1.4067,
+      "tamano_min_pct": 6.68,
+      "ARI_vs_KMeans": 0.6227
+    }
+  ],
+  "robustez": {
+    "sin_referral": {
+      "visitantes": 5710,
+      "pct_del_total": 57.12284913965586,
+      "silueta": 0.34794088491789105,
+      "ARI_vs_original": 0.9414777998526701,
+      "acuerdo_pct": 96.95271453590193,
+      "pct_segmentos": {
+        "Exploradores intensivos": 48.1,
+        "Recurrentes ágiles": 22.9,
+        "Recurrentes con rebote": 14.6,
+        "Visitantes de fin de semana": 14.3
+      },
+      "rebote_prom_seg": {
+        "Exploradores intensivos": 0.4,
+        "Recurrentes con rebote": 45.4,
+        "Recurrentes ágiles": 7.3,
+        "Visitantes de fin de semana": 1.7
+      }
+    },
+    "sin_referral_mac": {
+      "visitantes": 6946,
+      "pct_del_total": 69.48779511804722,
+      "silueta": 0.3433486625492088,
+      "ARI_vs_original": 0.94579526793766,
+      "acuerdo_pct": 97.33659660236107,
+      "pct_segmentos": {
+        "Exploradores intensivos": 48.0,
+        "Recurrentes ágiles": 24.8,
+        "Recurrentes con rebote": 14.1,
+        "Visitantes de fin de semana": 13.2
+      },
+      "rebote_prom_seg": {
+        "Exploradores intensivos": 0.4,
+        "Recurrentes con rebote": 44.7,
+        "Recurrentes ágiles": 6.8,
+        "Visitantes de fin de semana": 2.4
+      }
+    },
+    "referral_visitantes": 4286,
+    "referral_mac_visitantes": 3050
+  },
+  "perfil": [
+    {
+      "segmento": "Exploradores intensivos",
+      "visitantes": 4666,
+      "sesiones_mediana": 1.0,
+      "sesiones_totales": 7737,
+      "paginas_mediana": 20.0,
+      "hits_mediana": 25.0,
+      "rebote_prom": 0.33,
+      "finde_prom": 0.8,
+      "pct_una_sesion": 55.38,
+      "pct_movil_tablet": 7.31,
+      "hora_mediana": 16.5,
+      "pct_visitantes": 46.68
+    },
+    {
+      "segmento": "Recurrentes ágiles",
+      "visitantes": 2584,
+      "sesiones_mediana": 5.0,
+      "sesiones_totales": 18017,
+      "paginas_mediana": 7.0,
+      "hits_mediana": 8.0,
+      "rebote_prom": 5.52,
+      "finde_prom": 9.43,
+      "pct_una_sesion": 0.0,
+      "pct_movil_tablet": 5.11,
+      "hora_mediana": 17.0,
+      "pct_visitantes": 25.85
+    },
+    {
+      "segmento": "Recurrentes con rebote",
+      "visitantes": 1565,
+      "sesiones_mediana": 4.0,
+      "sesiones_totales": 8188,
+      "paginas_mediana": 6.0,
+      "hits_mediana": 7.0,
+      "rebote_prom": 41.08,
+      "finde_prom": 11.88,
+      "pct_una_sesion": 0.0,
+      "pct_movil_tablet": 19.81,
+      "hora_mediana": 16.0,
+      "pct_visitantes": 15.66
+    },
+    {
+      "segmento": "Visitantes de fin de semana",
+      "visitantes": 1181,
+      "sesiones_mediana": 2.0,
+      "sesiones_totales": 2108,
+      "paginas_mediana": 20.0,
+      "hits_mediana": 24.5,
+      "rebote_prom": 2.21,
+      "finde_prom": 84.89,
+      "pct_una_sesion": 46.23,
+      "pct_movil_tablet": 15.75,
+      "hora_mediana": 14.5,
+      "pct_visitantes": 11.81
+    }
+  ],
+  "canal_seg": {
+    "Exploradores intensivos": {
+      "Referral": 41.3,
+      "Organic Search": 32.7,
+      "Direct": 20.2,
+      "Paid Search": 3.6,
+      "Display": 1.4,
+      "Otros": 0.9
+    },
+    "Recurrentes ágiles": {
+      "Referral": 54.2,
+      "Organic Search": 26.1,
+      "Direct": 14.1,
+      "Paid Search": 2.9,
+      "Display": 1.9,
+      "Otros": 0.7
+    },
+    "Recurrentes con rebote": {
+      "Referral": 39.2,
+      "Organic Search": 32.0,
+      "Direct": 21.2,
+      "Paid Search": 5.1,
+      "Display": 1.5,
+      "Otros": 0.9
+    },
+    "Visitantes de fin de semana": {
+      "Referral": 29.1,
+      "Organic Search": 45.1,
+      "Direct": 18.0,
+      "Paid Search": 6.6,
+      "Display": 0.3,
+      "Otros": 0.8
+    }
+  },
+  "jornada_seg": {
+    "Exploradores intensivos": {
+      "Madrugada (0-5)": 18.1,
+      "Mañana (6-11)": 8.6,
+      "Tarde (12-17)": 32.7,
+      "Noche (18-23)": 40.6
+    },
+    "Recurrentes ágiles": {
+      "Madrugada (0-5)": 10.3,
+      "Mañana (6-11)": 9.3,
+      "Tarde (12-17)": 41.8,
+      "Noche (18-23)": 38.6
+    },
+    "Recurrentes con rebote": {
+      "Madrugada (0-5)": 9.4,
+      "Mañana (6-11)": 14.1,
+      "Tarde (12-17)": 42.7,
+      "Noche (18-23)": 33.8
+    },
+    "Visitantes de fin de semana": {
+      "Madrugada (0-5)": 25.1,
+      "Mañana (6-11)": 15.5,
+      "Tarde (12-17)": 27.1,
+      "Noche (18-23)": 32.3
+    }
+  },
+  "disp_seg": {
+    "Exploradores intensivos": {
+      "desktop": 92.7,
+      "mobile": 6.0,
+      "tablet": 1.3
+    },
+    "Recurrentes ágiles": {
+      "desktop": 94.9,
+      "mobile": 4.5,
+      "tablet": 0.6
+    },
+    "Recurrentes con rebote": {
+      "desktop": 80.2,
+      "mobile": 16.9,
+      "tablet": 2.9
+    },
+    "Visitantes de fin de semana": {
+      "desktop": 84.3,
+      "mobile": 12.6,
+      "tablet": 3.1
+    }
+  },
+  "hora_15_21_seg": {
+    "Exploradores intensivos": 54.6,
+    "Recurrentes ágiles": 69.1,
+    "Recurrentes con rebote": 61.7,
+    "Visitantes de fin de semana": 41.5
+  },
+  "canal_total": {
+    "Referral": 42.9,
+    "Organic Search": 32.3,
+    "Direct": 18.5,
+    "Paid Search": 4.0,
+    "Display": 1.4,
+    "Otros": 0.9
+  },
+  "jornada_total": {
+    "Noche (18-23)": 38.0,
+    "Tarde (12-17)": 36.0,
+    "Madrugada (0-5)": 15.6,
+    "Mañana (6-11)": 10.4
+  },
+  "pruebas": [
+    {
+      "variable": "Sesiones",
+      "prueba": "Kruskal-Wallis",
+      "estadistico": 6114.5472,
+      "p_valor": "0.00e+00",
+      "efecto": 0.6118,
+      "medida_efecto": "ε²",
+      "en_clustering": true
+    },
+    {
+      "variable": "Páginas por sesión",
+      "prueba": "Kruskal-Wallis",
+      "estadistico": 5283.3722,
+      "p_valor": "0.00e+00",
+      "efecto": 0.5286,
+      "medida_efecto": "ε²",
+      "en_clustering": true
+    },
+    {
+      "variable": "Hits por sesión",
+      "prueba": "Kruskal-Wallis",
+      "estadistico": 5157.9657,
+      "p_valor": "0.00e+00",
+      "efecto": 0.5161,
+      "medida_efecto": "ε²",
+      "en_clustering": true
+    },
+    {
+      "variable": "Rebote",
+      "prueba": "Kruskal-Wallis",
+      "estadistico": 7201.1404,
+      "p_valor": "0.00e+00",
+      "efecto": 0.7205,
+      "medida_efecto": "ε²",
+      "en_clustering": true
+    },
+    {
+      "variable": "Fin de semana",
+      "prueba": "Kruskal-Wallis",
+      "estadistico": 5811.8009,
+      "p_valor": "0.00e+00",
+      "efecto": 0.5815,
+      "medida_efecto": "ε²",
+      "en_clustering": true
+    },
+    {
+      "variable": "Hora típica",
+      "prueba": "Kruskal-Wallis",
+      "estadistico": 72.1518,
+      "p_valor": "1.48e-15",
+      "efecto": 0.0072,
+      "medida_efecto": "ε²",
+      "en_clustering": false
+    },
+    {
+      "variable": "Canal",
+      "prueba": "Chi-cuadrado (gl = 15)",
+      "estadistico": 317.8563,
+      "p_valor": "1.08e-58",
+      "efecto": 0.103,
+      "medida_efecto": "V de Cramér",
+      "en_clustering": false
+    },
+    {
+      "variable": "Dispositivo",
+      "prueba": "Chi-cuadrado (gl = 6)",
+      "estadistico": 329.8757,
+      "p_valor": "3.22e-68",
+      "efecto": 0.1285,
+      "medida_efecto": "V de Cramér",
+      "en_clustering": false
+    },
+    {
+      "variable": "Franja horaria",
+      "prueba": "Chi-cuadrado (gl = 9)",
+      "estadistico": 350.0004,
+      "p_valor": "6.20e-70",
+      "efecto": 0.108,
+      "medida_efecto": "V de Cramér",
+      "en_clustering": false
+    }
+  ],
+  "z_centroides": {
+    "Exploradores intensivos": {
+      "Frecuencia\n(sesiones)": -0.63,
+      "Profundidad\n(páginas)": 0.6,
+      "Interacciones\npor página": 0.22,
+      "Rebote": -0.49,
+      "Fin de semana": -0.47
+    },
+    "Recurrentes ágiles": {
+      "Frecuencia\n(sesiones)": 1.05,
+      "Profundidad\n(páginas)": -0.73,
+      "Interacciones\npor página": -0.27,
+      "Rebote": -0.17,
+      "Fin de semana": -0.18
+    },
+    "Recurrentes con rebote": {
+      "Frecuencia\n(sesiones)": 0.58,
+      "Profundidad\n(páginas)": -1.0,
+      "Interacciones\npor página": -0.32,
+      "Rebote": 2.02,
+      "Fin de semana": -0.1
+    },
+    "Visitantes de fin de semana": {
+      "Frecuencia\n(sesiones)": -0.56,
+      "Profundidad\n(páginas)": 0.54,
+      "Interacciones\npor página": 0.14,
+      "Rebote": -0.37,
+      "Fin de semana": 2.37
+    }
+  },
+  "pca_varianza": [
+    0.423,
+    0.201
+  ],
+  "reglas": [
+    {
+      "segmento": "Exploradores intensivos",
+      "regla": "El resto: una sola sesión, o 2 o más sesiones con rebote menor a 25% y más de 12 páginas por sesión",
+      "visitantes_regla": 4541,
+      "captura_pct": 89.9,
+      "precision_pct": 92.4
+    },
+    {
+      "segmento": "Recurrentes ágiles",
+      "regla": "2 o más sesiones, rebote menor a 25% y 12 páginas por sesión o menos (sin cumplir fin de semana)",
+      "visitantes_regla": 2497,
+      "captura_pct": 80.0,
+      "precision_pct": 82.7
+    },
+    {
+      "segmento": "Recurrentes con rebote",
+      "regla": "2 o más sesiones y rebote de 25% o más (que no cumpla la regla de fin de semana)",
+      "visitantes_regla": 1494,
+      "captura_pct": 88.4,
+      "precision_pct": 92.6
+    },
+    {
+      "segmento": "Visitantes de fin de semana",
+      "regla": "50% o más de sus sesiones en sábado o domingo",
+      "visitantes_regla": 1464,
+      "captura_pct": 100.0,
+      "precision_pct": 80.7
+    }
+  ],
+  "reglas_acuerdo_global": 88.3,
+  "escenario": {
+    "tabla": [
+      {
+        "escenario": "Rebote de Recurrentes con rebote: -5 puntos",
+        "base": "8.188 sesiones; rebote 41,1%",
+        "resultado": 409.4,
+        "pct_sesiones_sitio": 1.135644937586685,
+        "unidad": "sesiones con 2 o más páginas"
+      },
+      {
+        "escenario": "Rebote de Recurrentes con rebote: -10 puntos",
+        "base": "8.188 sesiones; rebote 41,1%",
+        "resultado": 818.8,
+        "pct_sesiones_sitio": 2.27128987517337,
+        "unidad": "sesiones con 2 o más páginas"
+      },
+      {
+        "escenario": "Rebote de Recurrentes con rebote: -15 puntos",
+        "base": "8.188 sesiones; rebote 41,1%",
+        "resultado": 1228.2,
+        "pct_sesiones_sitio": 3.4069348127600554,
+        "unidad": "sesiones con 2 o más páginas"
+      },
+      {
+        "escenario": "Exploradores de una sola sesión que vuelven: 5%",
+        "base": "2.584 visitantes de una sola sesión",
+        "resultado": 129.2,
+        "pct_sesiones_sitio": 0.35839112343966706,
+        "unidad": "sesiones adicionales"
+      },
+      {
+        "escenario": "Exploradores de una sola sesión que vuelven: 10%",
+        "base": "2.584 visitantes de una sola sesión",
+        "resultado": 258.4,
+        "pct_sesiones_sitio": 0.7167822468793341,
+        "unidad": "sesiones adicionales"
+      },
+      {
+        "escenario": "Exploradores de una sola sesión que vuelven: 15%",
+        "base": "2.584 visitantes de una sola sesión",
+        "resultado": 387.6,
+        "pct_sesiones_sitio": 1.0751733703190014,
+        "unidad": "sesiones adicionales"
+      }
+    ],
+    "sesiones_sitio": 36050,
+    "sesiones_rebote": 8188,
+    "una_sesion_exploradores": 2584,
+    "rebote_base_pct": 41.07736179421372,
+    "muestra_ab_por_variante": 1484
+  },
+  "calidad": [
+    {
+      "problema": "Valores nulos explícitos",
+      "filas": 0,
+      "decision": "Ninguna: no hay nulos que imputar."
+    },
+    {
+      "problema": "Filas o identificadores duplicados",
+      "filas": 0,
+      "decision": "Ninguna: hay una fila por visitante."
+    },
+    {
+      "problema": "Etiquetas «(not set)» y «(Other)»",
+      "filas": 1,
+      "decision": "Se conservan (ambas están en un mismo visitante); «(Other)» se agrupa en «Otros»."
+    },
+    {
+      "problema": "Medio «(none)» en trafficSource.medium",
+      "filas": 1848,
+      "decision": "No es un nulo: es el tráfico Directo de Google Analytics. Se conserva."
+    },
+    {
+      "problema": "Variables redundantes (canal y medio; isMobile y categoría de dispositivo)",
+      "filas": 9996,
+      "decision": "V de Cramér de 0,98 y 1,00: se usa una de cada par."
+    },
+    {
+      "problema": "Canal y medio contradictorios (Organic con cpc; Direct con referral)",
+      "filas": 74,
+      "decision": "Se conserva channelGrouping (clasificación de GA)."
+    },
+    {
+      "problema": "isMobile con valores fraccionarios",
+      "filas": 4,
+      "decision": "El móvil se calcula desde deviceCategory (no es escritorio)."
+    },
+    {
+      "problema": "Valores extremos (sesiones, páginas o hits sobre el percentil 99,5)",
+      "filas": 102,
+      "decision": "Se recortan al percentil 99,5 y se aplica logaritmo."
+    },
+    {
+      "problema": "Hits en el tope de 500 por sesión de Google Analytics",
+      "filas": 2,
+      "decision": "Dato truncado: se trata como extremo (recorte al p99,5)."
+    },
+    {
+      "problema": "Visitantes de una sola sesión, ninguno con rebote (sesgo estructural)",
+      "filas": 3130,
+      "decision": "No se corrige; se advierte al leer Exploradores y Fin de semana."
+    },
+    {
+      "problema": "Zona horaria de «hour» no documentada",
+      "filas": 9996,
+      "decision": "La hora solo describe los segmentos; no entra al clustering."
+    },
+    {
+      "problema": "Posible tráfico interno (Referral con Mac)",
+      "filas": 3050,
+      "decision": "Se repite el clustering sin ese subconjunto: los segmentos se mantienen."
+    }
+  ],
+  "modelo_reproduce_pct": 100.0
+}
